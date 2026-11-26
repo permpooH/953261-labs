@@ -18,12 +18,14 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+Function: cheapDrinks(menu, maxPrice)
+What it returns: An array of formatted menu lines (e.g., "Thai Iced Tea — 45 THB") for available drinks priced at or below maxPrice, sorted from cheapest to most expensive.
+Array methods used: filter (to keep only available drinks within the budget), toSorted (to sort by price ascending without mutating menu), and map (with menuLine to format each item into text).
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: when would you use map, filter, find and reduce?_
+I learned to choose each array method based on what I want back: map transforms every item into a new array of the same length, filter keeps all items matching a condition, find returns only the first matching item, and reduce combines all items into a single value like a total price. Chaining these methods together replaces manual for loops and avoids mutating the original data.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+Used AI tutor to walk through Lab 2 steps and verify array method concepts.
