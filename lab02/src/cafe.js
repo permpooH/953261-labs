@@ -80,13 +80,30 @@ export function averageOrder(orders, menu) {
 
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
-  // TODO
+  // 1. รวมจำนวนที่ขายได้ของแต่ละเมนูของไอดีจากทุกออเดอร์
+  const counts = orders
+    .flatMap((order) => order.items)
+    .reduce((acc, line) => {
+      acc[line.menuId] = (acc[line.menuId] ?? 0) + line.qty;
+      return acc;
+    }, {});
+  // 2. หาคู่เมนูไอดีกับยอดรวม totalQty ที่มีจำนวนมากที่สุด
+  const [bestId] = Object.entries(counts)
+    .toSorted((a, b) => b[1] - a[1])[0];
+  // 3. นำเมนูของไอดีไปค้นหาชื่อเต็มจากในเมนูและส่งกลับ
+  return findItem(menu, bestId).name;
 }
 
 // Task 10 — group item names by category:
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
-  // TODO
+  return menu.reduce((groups, item) => {
+    const existing = groups[item.category] ?? [];
+    return {
+      ...groups,
+      [item.category]: [...existing, item.name],
+    };
+  }, {});
 }
 
 export function cheapDrinks(menu, maxPrice) {

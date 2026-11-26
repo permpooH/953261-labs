@@ -3,6 +3,7 @@
 import { menu } from "./data/menu.js";
 import { orders } from "./data/orders.js";
 import { menuLine, orderTotal, averageOrder } from "./src/cafe.js";
+import { menuLine, orderTotal, averageOrder, cheapDrinks, bestSeller } from "./src/cafe.js";
 
 console.log("=== Kad Café menu ===");
 menu.forEach((item) => console.log(menuLine(item)));
@@ -19,6 +20,7 @@ const totalSales = orders.reduce((sum, order) => sum + orderTotal(order, menu), 
 console.log(`Orders: ${orders.length}`);
 console.log(`Total sales: ${totalSales} THB`);
 console.log(`Average order: ${averageOrder(orders, menu)} THB`);
+console.log(`Best seller: ${bestSeller(orders, menu)}`);
 
 // TODO (Part D): print the result of your own function (see the lab sheet).
 console.log("\n=== Drinks 60 THB or under ===");
