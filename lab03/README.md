@@ -1,11 +1,11 @@
 # 953261 Lab 3 — Kad Café Online Menu (fetch + DOM)
 
-| | |
-|---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
-| **Section** | 701 |
+|                      |                     |
+| -------------------- | ------------------- |
+| **Name**       | _Sirawat  Potha_ |
+| **Nickname**   | _Pooh_            |
+| **Student ID** | _692115038_       |
+| **Section**    | 701                 |
 
 ## How to run
 
@@ -26,8 +26,8 @@ _Add a screenshot of your page with the weather line: save it as `screenshot.png
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: why does `fetch` need `await` twice? What does your page show while it waits, and when it fails?_
+`fetch` needs `await` twice because the first `await` only waits for the server's response headers and status code (so we can check `res.ok`), while `await res.json()` waits for the full response body to download and parse into JavaScript data. While waiting for the API, the page displays `"Loading menu…"` in the status area. If the menu request fails, it shows a red error message instead of crashing
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+Used Gemini as an AI tutor to walk through the Lab 3 steps explain async/await and `Promise.all` concepts, and verify DOM rendering logic.
